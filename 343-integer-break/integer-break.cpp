@@ -7,8 +7,8 @@ public:
 
         int maxi = INT_MIN;
 
-        for(int i = 1; i <= left; i++) {
-            maxi = max(maxi, i * solve(left - i, dp));
+        for(int i = 1; i<=left; i++) {
+            maxi = max(maxi, i*solve(left-i, dp));
         }
 
         return dp[left] = maxi;
@@ -17,8 +17,8 @@ public:
     int integerBreak(int n) {
         if(n==2) return 1;
         if(n==3) return 2;
-        
-        vector<int> dp(n + 1, -1);
+
+        vector<int> dp(n+1, -1);
         return solve(n, dp);
     }
 };
