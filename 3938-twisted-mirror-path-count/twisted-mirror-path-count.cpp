@@ -30,18 +30,15 @@ public:
 
             ans = (right + down) % mod;
         }
-
         return dp[i][j][dir] = ans;
     }
 
     int uniquePaths(vector<vector<int>>& grid) {
         memset(dp, -1, sizeof(dp));
-
         int ans = 0;
 
         // Initially try both directions
-        ans = (solve(0, 1, 0, grid) +
-               solve(1, 0, 1, grid)) % mod;
+        ans = (solve(0, 1, 0, grid) + solve(1, 0, 1, grid)) % mod;
 
         return ans;
     }
