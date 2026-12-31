@@ -20,8 +20,8 @@ public:
                 continue;
             }
 
-            // Fix 2: Handle the edge case where changed[i] == 0 (need at least two 0s)
-            if(changed[i] == 0 && mp[0] % 2 == 1){
+            //edge case
+            if(changed[i] == 0 && mp[0] < 2){
                 return {};
             }
 
@@ -33,13 +33,12 @@ public:
                 if(mp[changed[i]]==0)
                   mp.erase(changed[i]);
                 
-                // Fix 4: Added [i] and checked mp.find(...) first so it doesn't re-insert 0
                 if(mp[2*changed[i]]==0){
                     mp.erase(2*changed[i]);
                 }
             }
             else{
-                return {}; // Fix 5: Changed [] to {}
+                return {};
             }
         }
         return ans;
