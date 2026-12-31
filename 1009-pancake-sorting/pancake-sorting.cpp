@@ -20,11 +20,9 @@ public:
                 continue;
             }
 
-            if (lidx != 0) {
-                ans.push_back(lidx + 1);
-                reverse(arr.begin(), arr.begin() + lidx + 1);
-            }
-            
+            ans.push_back(lidx + 1);
+            reverse(arr.begin(), arr.begin() + lidx + 1);
+
             ans.push_back(sz);
             reverse(arr.begin(), arr.begin() + sz);
 
